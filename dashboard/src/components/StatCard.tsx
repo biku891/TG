@@ -19,16 +19,16 @@ const accentColorMap: Record<string, string> = {
 };
 
 const valueColorMap: Record<string, string> = {
-  green:   "#6EE7B7",
-  emerald: "#6EE7B7",
-  yellow:  "#FCD34D",
-  amber:   "#FCD34D",
-  red:     "#FDA4AF",
-  rose:    "#FDA4AF",
-  blue:    "#C4B5FD",
-  violet:  "#C4B5FD",
-  cyan:    "#67E8F9",
-  default: "#E2E8F0",
+  green:   "var(--c-green)",
+  emerald: "var(--c-green)",
+  yellow:  "var(--c-yellow)",
+  amber:   "var(--c-yellow)",
+  red:     "var(--c-red)",
+  rose:    "var(--c-red)",
+  blue:    "var(--c-violet)",
+  violet:  "var(--c-violet)",
+  cyan:    "var(--c-cyan)",
+  default: "var(--text)",
 };
 
 export function StatCard({ label, value, sub, accent = "default" }: Props) {
@@ -40,7 +40,7 @@ export function StatCard({ label, value, sub, accent = "default" }: Props) {
       className="stat-card"
       data-accent={accent === "default" ? undefined : (accent === "blue" ? "violet" : accent === "green" ? "emerald" : accent)}
     >
-      <p style={{ fontSize: 11, color: "#475569", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase" }}>
+      <p style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase" }}>
         {label}
       </p>
       <p style={{
@@ -52,7 +52,7 @@ export function StatCard({ label, value, sub, accent = "default" }: Props) {
         {value}
       </p>
       {sub && (
-        <p style={{ fontSize: 11, color: "#475569", marginTop: 2 }}>{sub}</p>
+        <p style={{ fontSize: 11, color: "var(--muted)", marginTop: 2 }}>{sub}</p>
       )}
 
       {/* bottom glow line */}

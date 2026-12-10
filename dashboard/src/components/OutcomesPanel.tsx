@@ -87,7 +87,7 @@ function OutcomeRow({ outcome }: { outcome: OutcomeRecord }) {
               <span
                 style={{
                   background: "#22c55e22",
-                  color: "#22c55e",
+                  color: "var(--c-green-2)",
                   borderRadius: 4,
                   padding: "1px 6px",
                   fontSize: 10,
@@ -240,17 +240,17 @@ export default function OutcomesPanel({ outcomes, stats }: Props) {
           {
             label: "Resolved",
             value: stats.resolved_outcomes,
-            color: "#22c55e",
+            color: "var(--c-green-2)",
           },
           {
             label: "Total Cost",
             value: `$${(stats.total_cost_usd ?? 0).toFixed(4)}`,
-            color: "#ef4444",
+            color: "var(--c-red-2)",
           },
           {
             label: "Total Value",
             value: `$${(stats.total_value_usd ?? 0).toFixed(2)}`,
-            color: "#22c55e",
+            color: "var(--c-green-2)",
           },
           {
             label: "Avg ROI",

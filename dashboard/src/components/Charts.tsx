@@ -25,7 +25,7 @@ export function CostByModelChart({ data }: { data: ModelData[] }) {
         <YAxis tick={{ fontSize: 10, fill: "#6b7280" }} />
         <Tooltip
           contentStyle={{ background: "#111827", border: "1px solid #374151", borderRadius: 8 }}
-          labelStyle={{ color: "#e5e7eb", fontSize: 12 }}
+          labelStyle={{ color: "var(--text)", fontSize: 12 }}
           itemStyle={{ color: "#38bdf8", fontSize: 11 }}
           formatter={(v) => [`$${Number(v).toFixed(5)}`, "Cost"]}
         />
@@ -62,7 +62,7 @@ export function TokenPieChart({ data }: { data: ModelData[] }) {
           formatter={(v) => [Number(v).toLocaleString(), "tokens"]}
         />
         <Legend
-          formatter={(v) => <span style={{ fontSize: 11, color: "#9ca3af" }}>{v}</span>}
+          formatter={(v) => <span style={{ fontSize: 11, color: "var(--text-3)" }}>{v}</span>}
         />
       </PieChart>
     </ResponsiveContainer>
@@ -83,7 +83,7 @@ export function RoiLineChart({ points }: { points: RoiPoint[] }) {
         <YAxis tick={{ fontSize: 10, fill: "#6b7280" }} />
         <Tooltip
           contentStyle={{ background: "#111827", border: "1px solid #374151", borderRadius: 8 }}
-          itemStyle={{ color: "#34d399", fontSize: 11 }}
+          itemStyle={{ color: "var(--c-green-2)", fontSize: 11 }}
           formatter={(v) => [Number(v).toFixed(2), "ROI"]}
         />
         <Line

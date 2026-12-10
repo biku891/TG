@@ -143,13 +143,13 @@ export default function ZombieAlertsPanel({ alerts }: Props) {
         }}
       >
         {[
-          { label: "Total Alerts", value: alerts.length, color: "#f59e0b" },
-          { label: "Killed", value: killed, color: "#ef4444" },
-          { label: "Active", value: active, color: "#f59e0b" },
+          { label: "Total Alerts", value: alerts.length, color: "var(--c-yellow)" },
+          { label: "Killed", value: killed, color: "var(--c-red-2)" },
+          { label: "Active", value: active, color: "var(--c-yellow)" },
           {
             label: "Tokens Wasted",
             value: totalWasted.toLocaleString(),
-            color: "#ef4444",
+            color: "var(--c-red-2)",
           },
         ].map((s) => (
           <div

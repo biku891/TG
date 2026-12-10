@@ -70,10 +70,10 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
             <Shield style={{ width: 28, height: 28, color: "white" }} />
           </div>
           <div style={{ textAlign: "center" }}>
-            <h1 style={{ fontSize: 24, fontWeight: 700, color: "#F1F5F9", letterSpacing: "-0.03em", margin: 0 }}>
+            <h1 style={{ fontSize: 24, fontWeight: 700, color: "var(--text)", letterSpacing: "-0.03em", margin: 0 }}>
               Token Governor
             </h1>
-            <p style={{ fontSize: 13, color: "#475569", marginTop: 6, fontWeight: 400 }}>
+            <p style={{ fontSize: 13, color: "var(--muted)", marginTop: 6, fontWeight: 400 }}>
               AI Infrastructure Control Plane
             </p>
           </div>
@@ -92,7 +92,7 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
             <div style={{
               background: "rgba(244,63,94,0.08)",
               border: "1px solid rgba(244,63,94,0.25)",
-              color: "#FDA4AF",
+              color: "var(--c-red)",
               fontSize: 13, borderRadius: 10, padding: "10px 14px",
             }}>
               {error}
@@ -101,7 +101,7 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
 
           {/* Username */}
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <label htmlFor="username" style={{ fontSize: 11, fontWeight: 600, color: "#475569", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+            <label htmlFor="username" style={{ fontSize: 11, fontWeight: 600, color: "var(--muted)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
               Username
             </label>
             <input
@@ -117,7 +117,7 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
                 background: "rgba(255,255,255,0.03)",
                 border: "1px solid rgba(255,255,255,0.08)",
                 borderRadius: 10, padding: "10px 14px",
-                color: "#E2E8F0", fontSize: 14, outline: "none",
+                color: "var(--text)", fontSize: 14, outline: "none",
                 transition: "border-color 0.15s ease",
               }}
               onFocus={e => { e.target.style.borderColor = "rgba(124,58,237,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(124,58,237,0.1)"; }}
@@ -127,7 +127,7 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
 
           {/* Password */}
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-            <label htmlFor="password" style={{ fontSize: 11, fontWeight: 600, color: "#475569", letterSpacing: "0.06em", textTransform: "uppercase" }}>
+            <label htmlFor="password" style={{ fontSize: 11, fontWeight: 600, color: "var(--muted)", letterSpacing: "0.06em", textTransform: "uppercase" }}>
               Password
             </label>
             <div style={{ position: "relative" }}>
@@ -144,7 +144,7 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
                   background: "rgba(255,255,255,0.03)",
                   border: "1px solid rgba(255,255,255,0.08)",
                   borderRadius: 10, padding: "10px 40px 10px 14px",
-                  color: "#E2E8F0", fontSize: 14, outline: "none",
+                  color: "var(--text)", fontSize: 14, outline: "none",
                   transition: "border-color 0.15s ease",
                 }}
                 onFocus={e => { e.target.style.borderColor = "rgba(124,58,237,0.5)"; e.target.style.boxShadow = "0 0 0 3px rgba(124,58,237,0.1)"; }}
@@ -157,7 +157,7 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 style={{
                   position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)",
-                  color: "#475569", background: "none", border: "none", cursor: "pointer", padding: 2,
+                  color: "var(--muted)", background: "none", border: "none", cursor: "pointer", padding: 2,
                   display: "flex", alignItems: "center",
                 }}
               >
@@ -196,8 +196,8 @@ export function LoginPage({ onLoginSuccess }: LoginPageProps) {
           </button>
         </form>
 
-        <p style={{ textAlign: "center", fontSize: 11, color: "#334155", marginTop: 16 }}>
-          Or use an API key via <code style={{ color: "#475569", fontFamily: "JetBrains Mono, monospace" }}>X-API-Key</code> header
+        <p style={{ textAlign: "center", fontSize: 11, color: "var(--muted)", marginTop: 16 }}>
+          Or use an API key via <code style={{ color: "var(--muted)", fontFamily: "JetBrains Mono, monospace" }}>X-API-Key</code> header
         </p>
       </div>
     </div>

@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect, useCallback } from "react";
 import {
   Activity, Zap, TrendingUp, AlertTriangle,
   Shield, WifiOff, ChevronRight, Settings,
-  Coins, Skull, Trophy, GitBranch, Bell, LogOut, HelpCircle,
+  Coins, Skull, Trophy, GitBranch, Bell, LogOut, HelpCircle, Sun, Moon,
 } from "lucide-react";
 import { clsx } from "clsx";
 import { StatCard } from "./components/StatCard";
@@ -32,6 +32,15 @@ function fmt(n: number, dec = 2) {
 
 // ── Dashboard (authenticated) ────────────────────────────────────────────────
 function Dashboard({ onLogout }: { onLogout: () => void }) {
+  const [light, setLight] = useState(() => document.documentElement.classList.contains("light"));
+  const toggleTheme = useCallback(() => {
+    const next = !light;
+    const root = document.documentElement;
+    root.classList.toggle("light", next);
+    root.classList.toggle("dark", !next);
+    try { localStorage.setItem("tg-theme", next ? "light" : "dark"); } catch { /* ignore */ }
+    setLight(next);
+  }, [light]);
   const [tab, setTab] = useState<Tab>("overview");
   const [projects, setProjects] = useState<string[]>(["default"]);
   const [activeProject, setActiveProject] = useState<string>("default");
@@ -115,19 +124,14 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
   ];
 
   return (
-    <div className="min-h-screen" style={{ background: "#060B18" }}>
+    <div className="min-h-screen" style={{ background: "var(--bg)" }}>
 
       {/* ── Top nav ─────────────────────────────────────────────────────── */}
       <header className="sticky top-0 z-20" style={{
-        background: "linear-gradient(180deg, rgba(8,14,30,0.98) 0%, rgba(6,11,24,0.95) 100%)",
-        borderBottom: "1px solid rgba(167,139,250,0.08)",
+        background: "var(--nav)",
+        borderBottom: "1px solid var(--nav-line)",
         backdropFilter: "blur(16px)",
       }}>
-        {/* subtle violet glow behind header */}
-        <div style={{
-          position: "absolute", inset: 0, pointerEvents: "none",
-          background: "radial-gradient(ellipse 60% 120% at 20% -20%, rgba(124,58,237,0.08) 0%, transparent 60%)",
-        }} />
 
         <div className="max-w-7xl mx-auto px-6 h-14 flex items-center justify-between relative">
           {/* Logo */}
@@ -139,10 +143,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
               <Shield className="w-4 h-4 text-white" />
             </div>
             <div className="flex flex-col leading-none">
-              <span style={{ fontWeight: 600, fontSize: 14, color: "#E2E8F0", letterSpacing: "-0.02em" }}>
+              <span style={{ fontWeight: 600, fontSize: 14, color: "var(--text)", letterSpacing: "-0.02em" }}>
                 Token Governor
               </span>
-              <span style={{ fontSize: 10, color: "#475569", fontFamily: "JetBrains Mono, monospace", marginTop: 1 }}>
+              <span style={{ fontSize: 10, color: "var(--muted)", fontFamily: "JetBrains Mono, monospace", marginTop: 1 }}>
                 AI Infrastructure Control Plane
               </span>
             </div>
@@ -166,13 +170,13 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 className="flex items-center gap-2 transition-colors"
                 style={{
                   fontSize: 12, fontWeight: 500,
-                  color: "#94A3B8", padding: "6px 12px",
+                  color: "var(--text-3)", padding: "6px 12px",
                   background: "rgba(255,255,255,0.04)",
                   border: "1px solid rgba(255,255,255,0.07)",
                   borderRadius: 8,
                 }}
               >
-                <span style={{ color: "#A78BFA" }}>◈</span>
+                <span style={{ color: "var(--c-violet-2)" }}>◈</span>
                 <span>{activeProject}</span>
                 <ChevronRight className="w-3 h-3 rotate-90" style={{ opacity: 0.5 }} />
               </button>
@@ -196,7 +200,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                         display: "flex", alignItems: "center", gap: 8,
                       }}
                     >
-                      {p === activeProject && <span style={{ color: "#A78BFA", fontSize: 10 }}>●</span>}
+                      {p === activeProject && <span style={{ color: "var(--c-violet-2)", fontSize: 10 }}>●</span>}
                       {p}
                     </button>
                   ))}
@@ -210,23 +214,32 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
                 <>
                   <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10B981", display: "inline-block",
                     boxShadow: "0 0 6px rgba(16,185,129,0.6)", animation: "pulse 2s infinite" }} />
-                  <span style={{ color: "#6EE7B7" }}>live</span>
+                  <span style={{ color: "var(--c-green)" }}>live</span>
                 </>
               ) : (
                 <>
-                  <WifiOff className="w-3.5 h-3.5" style={{ color: "#F43F5E" }} />
-                  <span style={{ color: "#F43F5E" }}>{error ?? "disconnected"}</span>
+                  <WifiOff className="w-3.5 h-3.5" style={{ color: "var(--c-red-2)" }} />
+                  <span style={{ color: "var(--c-red-2)" }}>{error ?? "disconnected"}</span>
                 </>
               )}
             </div>
+
+            {/* Theme toggle */}
+            <button
+              onClick={toggleTheme}
+              title={light ? "Switch to dark theme" : "Switch to light theme"}
+              aria-label="Toggle theme"
+              style={{ color: "var(--muted)", padding: 6, borderRadius: 6 }}
+            >
+              {light ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </button>
 
             {/* Logout */}
             <button
               onClick={onLogout}
               title="Sign out"
-              style={{ color: "#334155", padding: 6, borderRadius: 6, transition: "color 0.15s" }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#94A3B8")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#334155")}
+              aria-label="Sign out"
+              style={{ color: "var(--muted)", padding: 6, borderRadius: 6 }}
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -337,8 +350,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             {snapshot.budget_tokens > 0 && (
               <div className="panel px-5 py-4">
                 <div className="flex justify-between mb-3" style={{ fontSize: 12 }}>
-                  <span style={{ color: "#64748B", fontWeight: 500 }}>Token Budget</span>
-                  <span className="mono" style={{ color: "#94A3B8" }}>
+                  <span style={{ color: "var(--muted)", fontWeight: 500 }}>Token Budget</span>
+                  <span className="mono" style={{ color: "var(--text-3)" }}>
                     {snapshot.total_tokens.toLocaleString()} / {snapshot.budget_tokens.toLocaleString()}
                   </span>
                 </div>
@@ -364,27 +377,27 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             {/* ROI + Best/Worst agents */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="md:col-span-2 panel p-5">
-                <h3 style={{ fontSize: 11, color: "#475569", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 12 }}>
+                <h3 style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 12 }}>
                   ROI Score (last 50 calls)
                 </h3>
                 <RoiLineChart points={roiPoints} />
               </div>
               <div className="panel p-5 flex flex-col gap-5">
                 <div>
-                  <p style={{ fontSize: 11, color: "#475569", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 6 }}>Best ROI Agent</p>
-                  <p className="mono" style={{ fontSize: 13, color: "#6EE7B7", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <p style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 6 }}>Best ROI Agent</p>
+                  <p className="mono" style={{ fontSize: 13, color: "var(--c-green)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {snapshot.best_roi_agent || "—"}
                   </p>
                 </div>
                 <div>
-                  <p style={{ fontSize: 11, color: "#475569", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 6 }}>Worst ROI Agent</p>
-                  <p className="mono" style={{ fontSize: 13, color: "#FDA4AF", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <p style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 6 }}>Worst ROI Agent</p>
+                  <p className="mono" style={{ fontSize: 13, color: "var(--c-red)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {snapshot.worst_roi_agent || "—"}
                   </p>
                 </div>
                 <div>
-                  <p style={{ fontSize: 11, color: "#475569", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 6 }}>Drift Ratio</p>
-                  <p className="mono" style={{ fontSize: 13, color: snapshot.drift_active ? "#FDA4AF" : "#64748B" }}>
+                  <p style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 6 }}>Drift Ratio</p>
+                  <p className="mono" style={{ fontSize: 13, color: snapshot.drift_active ? "var(--c-red)" : "var(--muted)" }}>
                     {snapshot.drift_ratio.toFixed(2)}×
                   </p>
                 </div>
@@ -394,13 +407,13 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             {/* Charts row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="panel p-5">
-                <h3 style={{ fontSize: 11, color: "#475569", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 12 }}>
+                <h3 style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 12 }}>
                   Cost by Model
                 </h3>
                 <CostByModelChart data={modelCostData} />
               </div>
               <div className="panel p-5">
-                <h3 style={{ fontSize: 11, color: "#475569", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 12 }}>
+                <h3 style={{ fontSize: 11, color: "var(--muted)", fontWeight: 600, letterSpacing: "0.04em", textTransform: "uppercase", marginBottom: 12 }}>
                   Tokens by Model
                 </h3>
                 <TokenPieChart data={modelCostData} />
@@ -410,10 +423,10 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             {/* Recent spans preview */}
             <div className="panel">
               <div className="panel-header">
-                <h3 style={{ fontSize: 13, fontWeight: 600, color: "#CBD5E1" }}>Recent Spans</h3>
+                <h3 style={{ fontSize: 13, fontWeight: 600, color: "var(--text-2)" }}>Recent Spans</h3>
                 <button
                   onClick={() => setTab("traces")}
-                  style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "#A78BFA" }}
+                  style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, color: "var(--c-violet-2)" }}
                 >
                   View trace tree <ChevronRight className="w-3 h-3" />
                 </button>
@@ -442,9 +455,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
         {tab === "pools" && (
           <div className="panel p-6">
             <div className="flex items-center gap-3 mb-5">
-              <Coins className="w-5 h-5" style={{ color: "#A78BFA" }} />
-              <h2 style={{ fontSize: 15, fontWeight: 600, color: "#E2E8F0" }}>Budget Pools</h2>
-              <span style={{ fontSize: 12, color: "#475569" }}>Shared token budgets across agents</span>
+              <Coins className="w-5 h-5" style={{ color: "var(--c-violet-2)" }} />
+              <h2 style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>Budget Pools</h2>
+              <span style={{ fontSize: 12, color: "var(--muted)" }}>Shared token budgets across agents</span>
             </div>
             <BudgetPoolPanel pools={budgetPools} />
           </div>
@@ -455,7 +468,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           <div className="panel p-6">
             <div className="flex items-center gap-3 mb-5">
               <Skull className="w-5 h-5 text-yellow-400" />
-              <h2 style={{ fontSize: 15, fontWeight: 600, color: "#E2E8F0" }}>Zombie Loop Terminator</h2>
+              <h2 style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>Zombie Loop Terminator</h2>
               <span className="text-xs text-gray-500">Detects & kills repetitive agent loops</span>
             </div>
             <ZombieAlertsPanel alerts={zombieAlerts} />
@@ -467,8 +480,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           <div className="panel p-6">
             <div className="flex items-center gap-3 mb-5">
               <Trophy className="w-5 h-5 text-green-400" />
-              <h2 style={{ fontSize: 15, fontWeight: 600, color: "#E2E8F0" }}>Outcome Attribution & ROI</h2>
-              <span style={{ fontSize: 12, color: "#475569" }}>Track business value per LLM call</span>
+              <h2 style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>Outcome Attribution & ROI</h2>
+              <span style={{ fontSize: 12, color: "var(--muted)" }}>Track business value per LLM call</span>
             </div>
             <OutcomesPanel outcomes={outcomes} stats={outcomeStats} />
           </div>
@@ -479,8 +492,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           <div className="panel p-6">
             <div className="flex items-center gap-3 mb-5">
               <GitBranch className="w-5 h-5 text-purple-400" />
-              <h2 style={{ fontSize: 15, fontWeight: 600, color: "#E2E8F0" }}>Model Router</h2>
-              <span style={{ fontSize: 12, color: "#475569" }}>Cheapest model that meets quality threshold</span>
+              <h2 style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>Model Router</h2>
+              <span style={{ fontSize: 12, color: "var(--muted)" }}>Cheapest model that meets quality threshold</span>
             </div>
             <ModelRouterPanel recommendations={modelRecommendations} />
           </div>
@@ -491,8 +504,8 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           <div className="panel p-6">
             <div className="flex items-center gap-3 mb-5">
               <Bell className="w-5 h-5 text-yellow-400" />
-              <h2 style={{ fontSize: 15, fontWeight: 600, color: "#E2E8F0" }}>Alert History</h2>
-              <span style={{ fontSize: 12, color: "#475569" }}>Last 50 events — configure via /api/alerts/configure</span>
+              <h2 style={{ fontSize: 15, fontWeight: 600, color: "var(--text)" }}>Alert History</h2>
+              <span style={{ fontSize: 12, color: "var(--muted)" }}>Last 50 events — configure via /api/alerts/configure</span>
             </div>
             <AlertsPanel alerts={alertHistory} />
           </div>
