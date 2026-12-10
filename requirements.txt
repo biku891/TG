@@ -1,0 +1,19 @@
+# Token Governor: core library and server
+pydantic>=2.0
+pydantic-settings>=2.0
+structlog>=23.0
+prometheus-client>=0.17
+anyio>=3.7
+httpx>=0.24
+aiosqlite>=0.19
+cryptography>=41.0
+
+# Report generator and benchmark scripts
+requests>=2.31
+reportlab>=4.0
+
+# Agent studies and demo (LangGraph pipeline, local Ollama models)
+langchain-core>=0.3
+langchain-community>=0.3
+langgraph>=0.2
+pandas>=2.0

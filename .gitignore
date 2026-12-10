@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Dashboard
+dashboard/node_modules/
+dashboard/dist/
+
+# Local state and results (regenerate; can be large)
+*.db
+*.db-journal
+zombie_store.db
+demo_runs/
+real_study_workspace/
+
+# LaTeX build files
+paper.aux
+paper.log
+paper.out
+paper.bbl
+paper.blg
+paper.synctex.gz
+
+# Submission bundles
+arxiv_submission.zip
+
+# Secrets and environment
+.env
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

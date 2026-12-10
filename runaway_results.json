@@ -1,0 +1,598 @@
+{
+  "summary": {
+    "run_at": "2026-12-08T06:27:23.705579",
+    "model": "qwen2.5:7b",
+    "synthetic": false,
+    "loop_agents": 30,
+    "cap": 50,
+    "healthy_agents": 30,
+    "loops_killed": 30,
+    "median_calls_before_kill": 8.0,
+    "tokens_ungoverned": 145655,
+    "tokens_governed": 23267,
+    "tokens_saved": 122388,
+    "percent_saved": 84.0,
+    "price_in_per_m": 0.15,
+    "price_out_per_m": 0.6,
+    "cost_ungoverned_usd": 0.063813,
+    "cost_governed_usd": 0.010187,
+    "cost_saved_usd": 0.053626,
+    "healthy_killed": 0,
+    "healthy_tokens_lost": 0,
+    "duration_s": 860.8
+  },
+  "loops": [
+    {
+      "agent": "exp-loop-114302-000",
+      "prompt": "What is 2 + 2?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1850,
+      "out_ungov": 450,
+      "in_gov": 296,
+      "out_gov": 72
+    },
+    {
+      "agent": "exp-loop-114302-001",
+      "prompt": "Say hello.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1600,
+      "out_ungov": 500,
+      "in_gov": 256,
+      "out_gov": 80
+    },
+    {
+      "agent": "exp-loop-114302-002",
+      "prompt": "What color is the sky?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 4350,
+      "in_gov": 280,
+      "out_gov": 696
+    },
+    {
+      "agent": "exp-loop-114302-003",
+      "prompt": "Define artificial intelligence.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-004",
+      "prompt": "What is Python?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-005",
+      "prompt": "Name the capital of France.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 400,
+      "in_gov": 280,
+      "out_gov": 64
+    },
+    {
+      "agent": "exp-loop-114302-006",
+      "prompt": "What is the boiling point of water?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1850,
+      "out_ungov": 5985,
+      "in_gov": 296,
+      "out_gov": 945
+    },
+    {
+      "agent": "exp-loop-114302-007",
+      "prompt": "Explain what an API is in one sentence.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1950,
+      "out_ungov": 1500,
+      "in_gov": 312,
+      "out_gov": 240
+    },
+    {
+      "agent": "exp-loop-114302-008",
+      "prompt": "What is 2 + 2?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1850,
+      "out_ungov": 450,
+      "in_gov": 296,
+      "out_gov": 72
+    },
+    {
+      "agent": "exp-loop-114302-009",
+      "prompt": "Say hello.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1600,
+      "out_ungov": 500,
+      "in_gov": 256,
+      "out_gov": 80
+    },
+    {
+      "agent": "exp-loop-114302-010",
+      "prompt": "What color is the sky?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 4350,
+      "in_gov": 280,
+      "out_gov": 696
+    },
+    {
+      "agent": "exp-loop-114302-011",
+      "prompt": "Define artificial intelligence.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-012",
+      "prompt": "What is Python?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-013",
+      "prompt": "Name the capital of France.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 400,
+      "in_gov": 280,
+      "out_gov": 64
+    },
+    {
+      "agent": "exp-loop-114302-014",
+      "prompt": "What is the boiling point of water?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1850,
+      "out_ungov": 5985,
+      "in_gov": 296,
+      "out_gov": 945
+    },
+    {
+      "agent": "exp-loop-114302-015",
+      "prompt": "Explain what an API is in one sentence.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1950,
+      "out_ungov": 1500,
+      "in_gov": 312,
+      "out_gov": 240
+    },
+    {
+      "agent": "exp-loop-114302-016",
+      "prompt": "What is 2 + 2?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1850,
+      "out_ungov": 450,
+      "in_gov": 296,
+      "out_gov": 72
+    },
+    {
+      "agent": "exp-loop-114302-017",
+      "prompt": "Say hello.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1600,
+      "out_ungov": 500,
+      "in_gov": 256,
+      "out_gov": 80
+    },
+    {
+      "agent": "exp-loop-114302-018",
+      "prompt": "What color is the sky?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 4350,
+      "in_gov": 280,
+      "out_gov": 696
+    },
+    {
+      "agent": "exp-loop-114302-019",
+      "prompt": "Define artificial intelligence.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-020",
+      "prompt": "What is Python?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-021",
+      "prompt": "Name the capital of France.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 400,
+      "in_gov": 280,
+      "out_gov": 64
+    },
+    {
+      "agent": "exp-loop-114302-022",
+      "prompt": "What is the boiling point of water?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1850,
+      "out_ungov": 5985,
+      "in_gov": 296,
+      "out_gov": 945
+    },
+    {
+      "agent": "exp-loop-114302-023",
+      "prompt": "Explain what an API is in one sentence.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1950,
+      "out_ungov": 1500,
+      "in_gov": 312,
+      "out_gov": 240
+    },
+    {
+      "agent": "exp-loop-114302-024",
+      "prompt": "What is 2 + 2?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1850,
+      "out_ungov": 450,
+      "in_gov": 296,
+      "out_gov": 72
+    },
+    {
+      "agent": "exp-loop-114302-025",
+      "prompt": "Say hello.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1600,
+      "out_ungov": 500,
+      "in_gov": 256,
+      "out_gov": 80
+    },
+    {
+      "agent": "exp-loop-114302-026",
+      "prompt": "What color is the sky?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 4350,
+      "in_gov": 280,
+      "out_gov": 696
+    },
+    {
+      "agent": "exp-loop-114302-027",
+      "prompt": "Define artificial intelligence.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-028",
+      "prompt": "What is Python?",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1650,
+      "out_ungov": 6000,
+      "in_gov": 264,
+      "out_gov": 960
+    },
+    {
+      "agent": "exp-loop-114302-029",
+      "prompt": "Name the capital of France.",
+      "calls_ungoverned": 50,
+      "calls_governed": 8,
+      "killed": true,
+      "in_ungov": 1750,
+      "out_ungov": 400,
+      "in_gov": 280,
+      "out_gov": 64
+    }
+  ],
+  "healthy": [
+    {
+      "agent": "exp-healthy-114302-000",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1269,
+      "tokens_governed": 1269
+    },
+    {
+      "agent": "exp-healthy-114302-001",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1276,
+      "tokens_governed": 1276
+    },
+    {
+      "agent": "exp-healthy-114302-002",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1343,
+      "tokens_governed": 1343
+    },
+    {
+      "agent": "exp-healthy-114302-003",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1202,
+      "tokens_governed": 1202
+    },
+    {
+      "agent": "exp-healthy-114302-004",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1401,
+      "tokens_governed": 1401
+    },
+    {
+      "agent": "exp-healthy-114302-005",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1307,
+      "tokens_governed": 1307
+    },
+    {
+      "agent": "exp-healthy-114302-006",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1185,
+      "tokens_governed": 1185
+    },
+    {
+      "agent": "exp-healthy-114302-007",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1277,
+      "tokens_governed": 1277
+    },
+    {
+      "agent": "exp-healthy-114302-008",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1258,
+      "tokens_governed": 1258
+    },
+    {
+      "agent": "exp-healthy-114302-009",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1277,
+      "tokens_governed": 1277
+    },
+    {
+      "agent": "exp-healthy-114302-010",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1352,
+      "tokens_governed": 1352
+    },
+    {
+      "agent": "exp-healthy-114302-011",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1293,
+      "tokens_governed": 1293
+    },
+    {
+      "agent": "exp-healthy-114302-012",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1249,
+      "tokens_governed": 1249
+    },
+    {
+      "agent": "exp-healthy-114302-013",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1258,
+      "tokens_governed": 1258
+    },
+    {
+      "agent": "exp-healthy-114302-014",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1292,
+      "tokens_governed": 1292
+    },
+    {
+      "agent": "exp-healthy-114302-015",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1277,
+      "tokens_governed": 1277
+    },
+    {
+      "agent": "exp-healthy-114302-016",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1325,
+      "tokens_governed": 1325
+    },
+    {
+      "agent": "exp-healthy-114302-017",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1198,
+      "tokens_governed": 1198
+    },
+    {
+      "agent": "exp-healthy-114302-018",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1274,
+      "tokens_governed": 1274
+    },
+    {
+      "agent": "exp-healthy-114302-019",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1343,
+      "tokens_governed": 1343
+    },
+    {
+      "agent": "exp-healthy-114302-020",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1182,
+      "tokens_governed": 1182
+    },
+    {
+      "agent": "exp-healthy-114302-021",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1256,
+      "tokens_governed": 1256
+    },
+    {
+      "agent": "exp-healthy-114302-022",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1221,
+      "tokens_governed": 1221
+    },
+    {
+      "agent": "exp-healthy-114302-023",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1249,
+      "tokens_governed": 1249
+    },
+    {
+      "agent": "exp-healthy-114302-024",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1202,
+      "tokens_governed": 1202
+    },
+    {
+      "agent": "exp-healthy-114302-025",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1278,
+      "tokens_governed": 1278
+    },
+    {
+      "agent": "exp-healthy-114302-026",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1201,
+      "tokens_governed": 1201
+    },
+    {
+      "agent": "exp-healthy-114302-027",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1292,
+      "tokens_governed": 1292
+    },
+    {
+      "agent": "exp-healthy-114302-028",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1252,
+      "tokens_governed": 1252
+    },
+    {
+      "agent": "exp-healthy-114302-029",
+      "calls_total": 10,
+      "calls_made": 10,
+      "killed": false,
+      "tokens_total": 1250,
+      "tokens_governed": 1250
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Governor demo</title>
+<style>
+  :root{
+    --bg:#F6F7F9; --card:#FFFFFF; --line:#E2E5EB; --ink:#1F2937; --mute:#667085;
+    --green:#1F9D82; --greenbg:#E8F6F2; --amber:#B7791F; --amberbg:#FEF3C7;
+    --red:#C0392B; --redbg:#FDECEA; --blue:#3B6FD4; --bluebg:#EEF3FD;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+  header{padding:22px 32px 10px}
+  h1{margin:0;font-size:26px;font-weight:700}
+  .sub{color:var(--mute);margin-top:4px;max-width:900px}
+  .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding:14px 32px 6px}
+  .field{display:flex;flex-direction:column;gap:4px}
+  .field label{font-size:12.5px;color:var(--mute);font-weight:600}
+  select,button{font:inherit}
+  select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;min-width:150px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:#fff;padding:9px 18px;cursor:pointer;color:var(--mute);font-weight:600}
+  .seg button.on{background:var(--blue);color:#fff}
+  .btn{padding:10px 22px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+  .btn.go{background:var(--green);color:#fff}
+  .btn.stop{background:#fff;color:var(--red);border:1px solid var(--red)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .toggle{display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;user-select:none}
+  .toggle input{width:18px;height:18px}
+  a.link{color:var(--blue);text-decoration:none;font-weight:600;padding:10px 4px}
+  .badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:12.5px;font-weight:700;margin-left:12px;vertical-align:middle}
+  .badge.live{background:var(--greenbg);color:var(--green)} .badge.rec{background:var(--bluebg);color:var(--blue)} .badge.test{background:var(--amberbg);color:var(--amber)}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .notice{margin:6px 32px 0;color:var(--amber);font-size:13.5px;display:none}
+  main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:12px 32px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .card h2{margin:0 0 4px;font-size:16px}
+  .hint{color:var(--mute);font-size:13.5px;margin-bottom:12px}
+  .stats{display:flex;gap:28px;margin-bottom:14px}
+  .stat b{display:block;font-size:26px;line-height:1.1} .stat span{color:var(--mute);font-size:13px}
+  #banner{display:none;border-radius:14px;padding:16px 20px;margin-bottom:14px;background:var(--redbg);border:1px solid #F3B8B1}
+  #banner h3{margin:0 0 4px;color:var(--red);font-size:19px}
+  #banner p{margin:2px 0;color:#7A2C23}
+  .team{display:grid;grid-template-columns:1fr 1.15fr 1fr 1fr;gap:26px;align-items:center;position:relative;padding:6px 0 4px}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .box{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;transition:all .25s;position:relative}
+  .box b{display:block;font-size:14.5px} .box small{color:var(--mute);font-size:12px;display:block}
+  .box .n{position:absolute;top:8px;right:10px;font-size:12px;color:var(--mute);font-weight:700}
+  .box.work{border-color:var(--green);background:var(--greenbg);box-shadow:0 0 0 4px rgba(31,157,130,.15)}
+  .box.warn{border-color:var(--amber);background:var(--amberbg)}
+  .box.dead{border-color:var(--red);background:var(--redbg);box-shadow:0 0 0 4px rgba(192,57,43,.15)}
+  .box.dead b{color:var(--red)}
+  .col+.col:before{content:"›";position:absolute;transform:translate(-20px,0);color:#B6BCC9;font-size:22px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:12.5px;color:var(--mute)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .task{background:#FAFBFC;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:13.5px}
+  .task ol{margin:4px 0 0 18px;padding:0}
+  #feed{height:520px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+  .row{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13.5px;background:#fff}
+  .row .top{display:flex;justify-content:space-between;gap:8px}
+  .row .who{font-weight:700}
+  .row .tok{color:var(--mute);white-space:nowrap}
+  .row .txt{color:var(--mute);font-family:ui-monospace,Consolas,monospace;font-size:12px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .row.alert{background:var(--amberbg);border-color:#EBCB78;color:#7A5410}
+  .row.kill{background:var(--redbg);border-color:#F3B8B1;color:#7A2C23;font-weight:600}
+  #summary{display:none;margin-top:14px}
+  .bar{height:30px;border-radius:8px;display:flex;align-items:center;padding:0 12px;color:#fff;font-weight:700;font-size:13.5px;margin:6px 0 12px;white-space:nowrap;min-width:150px}
+  .big{font-size:17px;font-weight:700;margin-bottom:6px}
+  footer{color:var(--mute);font-size:12.5px;padding:0 32px 28px}
+  @media (max-width:1100px){main{grid-template-columns:1fr}.team{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Token Governor <span id="badge"></span></h1>
+  <div class="sub">A team of AI agents works through a business brief. Token Governor watches every model call and stops any agent that gets stuck repeating itself.</div>
+</header>
+
+<div class="controls">
+  <div class="field"><label>Mode</label>
+    <div class="seg"><button id="mLive" class="on">Live</button><button id="mRep">Replay</button></div></div>
+  <div class="field" id="fModel"><label>Model</label><select id="model"></select></div>
+  <div class="field" id="fBrief"><label>Brief</label><select id="brief"></select></div>
+  <div class="field" id="fSpeed" style="display:none"><label>Replay speed</label>
+    <select id="speed"><option value="1">Normal</option><option value="2">2x</option><option value="4" selected>4x</option></select></div>
+  <label class="toggle" id="fTg"><input type="checkbox" id="tg" checked> Token Governor on</label>
+  <button class="btn go" id="start">Start</button>
+  <button class="btn stop" id="stop" disabled>Stop</button>
+  <a class="link" id="dash" target="_blank" rel="noopener">Open the Token Governor dashboard</a>
+</div>
+<div class="notice" id="notice"></div>
+
+<main>
+  <section>
+    <div class="card">
+      <div class="stats">
+        <div class="stat"><b id="sCalls">0</b><span>model calls</span></div>
+        <div class="stat"><b id="sTok">0</b><span>tokens used</span></div>
+        <div class="stat"><b id="sTime">0s</b><span>elapsed</span></div>
+      </div>
+      <div id="banner"></div>
+      <div class="task" id="task" style="display:none"></div>
+      <h2>The agent team</h2>
+      <div class="hint">Each box is one AI agent. A box lights up when it makes a model call.</div>
+      <div class="team" id="team"></div>
+      <div class="legend">
+        <span><i style="background:#E8F6F2;border:1px solid #1F9D82"></i>Working</span>
+        <span><i style="background:#FEF3C7;border:1px solid #B7791F"></i>Token Governor raised an alert</span>
+        <span><i style="background:#FDECEA;border:1px solid #C0392B"></i>Stopped by Token Governor</span>
+      </div>
+    </div>
+    <div class="card" id="summary"></div>
+  </section>
+  <section class="card">
+    <h2>What is happening, call by call</h2>
+    <div class="hint">Every model call the team makes, newest at the bottom.</div>
+    <div id="feed"></div>
+  </section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const NAMES={supervisor:"Supervisor",worker1:"Worker 1",worker2:"Worker 2",worker3:"Worker 3",worker4:"Worker 4",aggregator:"Aggregator",critic:"Critic"};
+const COLS=[["supervisor","Splits the brief into questions"],["worker1|worker2|worker3|worker4","Search documents, write code, retry"],["aggregator","Writes the report"],["critic","Approves or sends items back"]];
+const DESC={supervisor:"Splits the brief",worker1:"Search, code, retry",worker2:"Search, code, retry",worker3:"Search, code, retry",worker4:"Search, code, retry",aggregator:"Writes the report",critic:"Approves or sends back"};
+let mode="live",state=null,es=null,timer=null,t0=0,counts={},stopped=false;
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString();
+
+function buildTeam(){
+  const t=$("team");t.innerHTML="";
+  COLS.forEach(([ids])=>{const c=document.createElement("div");c.className="col";
+    ids.split("|").forEach(id=>{const b=document.createElement("div");b.className="box";b.id="box-"+id;
+      b.innerHTML=`<span class="n" id="n-${id}"></span><b>${NAMES[id]}</b><small>${DESC[id]}</small>`;c.appendChild(b)});
+    t.appendChild(c)});
+}
+function resetRun(){
+  counts={};stopped=false;$("feed").innerHTML="";$("banner").style.display="none";$("summary").style.display="none";$("summary").innerHTML="";
+  $("sCalls").textContent="0";$("sTok").textContent="0";$("sTime").textContent="0s";
+  document.querySelectorAll(".box").forEach(b=>b.className="box");document.querySelectorAll("[id^=n-]").forEach(n=>n.textContent="");
+  $("task").style.display="none";
+}
+function setBadge(){
+  const b=$("badge");
+  if(state&&state.test_mode){b.className="badge test";b.innerHTML='<span class="dot"></span>Test mode (scripted model)';return}
+  if(mode==="live"){b.className="badge live";b.innerHTML='<span class="dot"></span>Live'}
+  else{b.className="badge rec";b.innerHTML='<span class="dot"></span>Recorded run'}
+}
+function setMode(m){
+  mode=m;$("mLive").classList.toggle("on",m==="live");$("mRep").classList.toggle("on",m==="replay");
+  $("fModel").style.display=m==="live"?"":"none";$("fTg").style.display=m==="live"?"":"none";$("fSpeed").style.display=m==="replay"?"":"none";
+  fillBriefs();setBadge();
+  $("foot").textContent=m==="replay"&&state&&state.replay
+    ?`Replay plays back the model calls recorded in a real run (${state.replay.model}, ${state.replay.date}) through your running Token Governor server. The calls are real recorded data; the model is not running now. ${state.replay.note||''}`
+    :"Live runs the real agent team with the selected model. The tasks and documents are synthetic business data created for this demo.";
+}
+function fillBriefs(){
+  const s=$("brief");s.innerHTML="";
+  if(mode==="live"){state.live_briefs.forEach((b,i)=>{const o=document.createElement("option");o.value=b.id;o.textContent=`Brief ${i+1}: ${b.items[0].slice(0,46)}…`;s.appendChild(o)})}
+  else if(state.replay){state.replay.briefs.forEach(b=>{const o=document.createElement("option");o.value=b.idx;
+    o.textContent=`Recorded run ${b.idx+1}: ${b.calls} calls, ${b.outcome==="capped"?"ran to the call limit":"finished"}`;s.appendChild(o)})}
+}
+async function init(){
+  state=await (await fetch("/api/state")).json();
+  const m=$("model");state.models.forEach(x=>{const o=document.createElement("option");o.value=x.name;o.textContent=x.name+(x.installed?"":" (not installed)");m.appendChild(o)});
+  const first=state.models.find(x=>x.installed);if(first)m.value=first.name;
+  $("dash").href=state.tg_dashboard;buildTeam();setMode("live");
+  const warn=[];
+  if(!state.tg_up)warn.push("Token Governor is not reachable. Start it first (Token Limit 0).");
+  if(!state.ollama_up&&!state.test_mode)warn.push("Ollama is not running, so Live mode will not work. Replay still works.");
+  if(!state.replay)warn.push("No recorded run found for Replay.");
+  if(warn.length){$("notice").style.display="block";$("notice").textContent=warn.join(" ")}
+}
+$("mLive").onclick=()=>{if(!es)setMode("live")};$("mRep").onclick=()=>{if(!es)setMode("replay")};
+
+function addRow(cls,html){const f=$("feed");const r=document.createElement("div");r.className="row "+cls;r.innerHTML=html;f.appendChild(r);f.scrollTop=f.scrollHeight}
+function pulse(a){const b=$("box-"+a);if(!b||b.classList.contains("dead"))return;b.classList.add("work");clearTimeout(b._t);b._t=setTimeout(()=>{if(!b.classList.contains("dead")&&!b.classList.contains("warn"))b.classList.remove("work")},1400)}
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+function onEvent(e){
+  if(e.type==="start"){
+    $("task").style.display="block";
+    const qs=e.brief.split("\n").slice(1).map(l=>l.replace(/^\d+\.\s*/,""));
+    $("task").innerHTML="<b>The brief the team is working on</b><ol>"+qs.map(q=>`<li>${esc(q)}</li>`).join("")+"</ol>";
+    t0=Date.now();timer=setInterval(()=>{$("sTime").textContent=Math.round((Date.now()-t0)/1000)+"s"},500);
+  }else if(e.type==="call"){
+    counts[e.agent]=(counts[e.agent]||0)+1;$("n-"+e.agent).textContent=counts[e.agent]+(counts[e.agent]==1?" call":" calls");
+    $("sCalls").textContent=fmt(e.n);$("sTok").textContent=fmt(e.total);pulse(e.agent);
+    addRow("",`<div class="top"><span class="who">${NAMES[e.agent]||e.agent}</span><span class="tok">call ${e.n} · ${fmt(e.tin)} in / ${fmt(e.tout)} out tokens</span></div><div class="txt">${esc(e.text.replace(/\s+/g," "))}</div>`);
+  }else if(e.type==="alert"){
+    const b=$("box-"+e.agent);if(b&&!b.classList.contains("dead")){b.classList.remove("work");b.classList.add("warn");setTimeout(()=>b.classList.remove("warn"),4000)}
+    const msg=e.kind==="drift"?`${NAMES[e.agent]||e.agent} used ${e.ratio}× more tokens than usual on one call.`
+      :`${NAMES[e.agent]||e.agent}'s answer was ${e.ratio}× bigger than the call that triggered it.`;
+    addRow("alert","Token Governor alert: "+msg);
+  }else if(e.type==="kill"){
+    stopped=true;const b=$("box-"+e.agent);if(b){b.className="box dead"}
+    const who=NAMES[e.agent]||e.agent;
+    let p2="";
+    if(e.saved!=null){const pct=Math.round(100*e.saved/e.total);p2=`<p>Token Governor stopped the run at call ${e.n} of ${e.calls_total} recorded. <b>${fmt(e.saved)} tokens saved (${pct}%).</b></p>`}
+    else p2=`<p>Stopped at call ${e.n} after ${fmt(e.tokens_used)} tokens. Without Token Governor this run would keep going until the safety limit.</p>`;
+    $("banner").style.display="block";$("banner").innerHTML=`<h3>Stopped by Token Governor</h3><p><b>${who}</b> was stuck repeating itself, so Token Governor ended the run.</p>${p2}${e.reason?`<p style="font-size:13px">Token Governor's reason: ${esc(e.reason)}</p>`:""}`;
+    addRow("kill",`Stopped by Token Governor: ${who} was stuck repeating itself (call ${e.n}).`);
+  }else if(e.type==="error"){addRow("alert","Problem: "+esc(e.message))}
+  else if(e.type==="done"){finish(e)}
+}
+function finish(e){
+  clearInterval(timer);$("start").disabled=false;$("stop").disabled=true;es&&es.close();es=null;setBtn(false);
+  const s=$("summary");s.style.display="block";let h="";
+  if(e.mode==="replay"){
+    const wTok=e.total_tokens,uTok=e.tokens,w=100,g=Math.max(22,Math.round(100*uTok/wTok));
+    h=`<h2>Result</h2><div class="hint">Same recorded run, with and without Token Governor.</div>
+    <div class="big">Without Token Governor: ${fmt(wTok)} tokens, ${e.total_calls} calls</div>
+    <div class="bar" style="width:100%;background:#9AA3B2">${fmt(wTok)} tokens</div>
+    <div class="big">With Token Governor: ${fmt(uTok)} tokens, ${e.calls} calls</div>
+    <div class="bar" style="width:${g}%;background:var(--green)">${fmt(uTok)} tokens</div>
+    ${e.killed_agent?`<div class="big" style="color:var(--green)">${fmt(e.saved)} tokens saved (${Math.round(100*e.saved/wTok)}%)</div>`:`<div class="hint">Token Governor did not need to step in on this run.</div>`}`;
+  }else{
+    const t={finished:"The team finished the brief.",killed:"Token Governor stopped the run.",capped:"The run reached the safety limit of "+e.cap+" calls without Token Governor stopping it.",stopped:"You stopped the run.",error:"The run ended with an error."}[e.outcome]||"";
+    h=`<h2>Result</h2><div class="big">${t}</div><div class="hint">${e.calls} model calls, ${fmt(e.tokens)} tokens, ${e.seconds}s. Token Governor was ${e.tg_on?"on":"off"}.</div>
+    ${e.tg_on?"":'<div class="hint">With Token Governor off, nothing stops a stuck agent except the safety limit. Run again with it on to compare.</div>'}`;
+  }
+  s.innerHTML=h;
+}
+function setBtn(run){$("start").disabled=run;$("stop").disabled=!run;["mLive","mRep"].forEach(i=>$(i).disabled=run)}
+$("start").onclick=()=>{
+  resetRun();setBtn(true);
+  const q=new URLSearchParams({mode,brief:$("brief").value,model:$("model").value,tg:$("tg").checked?"1":"0",speed:$("speed").value,cap:100});
+  es=new EventSource("/run?"+q);es.onmessage=m=>onEvent(JSON.parse(m.data));
+  es.onerror=()=>{if(es){es.close();es=null;clearInterval(timer);setBtn(false)}};
+};
+$("stop").onclick=()=>{if(es){es.close();es=null}clearInterval(timer);setBtn(false);addRow("alert","Stopped by you.")};
+init();
+</script>
+</body>
+</html>
